@@ -1,0 +1,16 @@
+from django.urls import path, include
+from rest_framework.routers import DefaultRouter
+from .views import (
+    CourseViewSet, SemesterViewSet,
+    SubjectViewSet, TechnicalSkillViewSet
+)
+
+router = DefaultRouter()
+router.register('courses', CourseViewSet)
+router.register('semesters', SemesterViewSet)
+router.register('subjects', SubjectViewSet)
+router.register('skills', TechnicalSkillViewSet)
+
+urlpatterns = [
+    path('', include(router.urls)),
+]
